@@ -18,9 +18,7 @@ import { StatCardComponent } from '../../shared/components/stat-card.component';
         A modular full-stack demo by Shahbaaz Khan. The API serves clearly labelled
         sample projects from memory; no real client data is used.
       </p>
-      @if (error()) {
-        <p class="error">{{ error() }} Start the API, then reload.</p>
-      } @else if (summary(); as data) {
+      @if (summary(); as data) {
         <section class="grid stats">
           <app-stat-card label="Total projects" [value]="data.total" />
           <app-stat-card label="Active" [value]="data.byStatus.active" />
@@ -28,6 +26,8 @@ import { StatCardComponent } from '../../shared/components/stat-card.component';
           <app-stat-card label="Completed" [value]="data.byStatus.completed" />
         </section>
         <p class="muted">Domains: {{ data.domains.join(', ') }}</p>
+      } @else if (error()) {
+        <p class="error">{{ error() }} Start the API, then reload.</p>
       } @else {
         <p class="muted">Loading summary from the Node API…</p>
       }
