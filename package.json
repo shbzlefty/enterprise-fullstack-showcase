@@ -1,0 +1,15 @@
+{
+  "name": "enterprise-fullstack-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Highly modular Angular + Node.js enterprise delivery hub demo.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start:api": "node apps/api/src/server.js",
+    "debug:api": "node --inspect apps/api/src/server.js",
+    "test:api": "node --test apps/api/test/",
+    "start:web": "npm --prefix apps/web start",
+    "build:web": "npm --prefix apps/web run build",
+    "test": "npm run test:api"
+  }
+}
